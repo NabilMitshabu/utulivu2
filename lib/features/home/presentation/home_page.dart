@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
                     EventCountdownCard(
                       eventDate: DateTime(2026, 9, 15, 18, 0),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 30),
                     const DashboardGrid(),
                     const SizedBox(height: 30),
                     const ServiceProvidersSection(),

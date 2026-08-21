@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 
+/// Interface de connexion.
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -12,116 +13,222 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _nameController = TextEditingController();
+  // ContrÃ´leurs pour les champs de texte
+  final TextEditingController _emailController =
+      TextEditingController(text: 'johndoe@mail.com');
+  final TextEditingController _passwordController =
+      TextEditingController(text: 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢');
+
+  void _login() {
+    context.goNamed(AppRoutes.welcome.name);
+  }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
-  }
-
-  void _submit() {
-    final FormState? form = _formKey.currentState;
-    if (form == null || !form.validate()) return;
-    context.goNamed(AppRoutes.home.name);
   }
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Card(
-                elevation: 0,
-                color: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(28),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 60),
+
+              // Titre "Bienvenue"
+              const Text(
+                'Bienvenue',
+                style: TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Container(
-                          width: 76,
-                          height: 76,
-                          decoration: BoxDecoration(
-                            color: AppColors.accent.withValues(alpha: 0.12),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.waving_hand_rounded,
-                            size: 36,
-                            color: AppColors.accent,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Bienvenue',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Entrez votre nom pour commencer.',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-                        TextFormField(
-                          key: const ValueKey('login-name-field'),
-                          controller: _nameController,
-                          keyboardType: TextInputType.name,
-                          autofillHints: const [AutofillHints.name],
-                          decoration: InputDecoration(
-                            labelText: 'Votre nom',
-                            prefixIcon: const Icon(Icons.person_outline),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                          validator: (value) {
-                            final String name = (value ?? '').trim();
-                            if (name.isEmpty) return 'Saisissez votre nom.';
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 24),
-                        FilledButton(
-                          key: const ValueKey('login-submit-button'),
-                          onPressed: _submit,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.accent,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                          child: const Text('Continuer'),
-                        ),
-                      ],
+              ),
+              const SizedBox(height: 10),
+
+              // Sous-titre
+              const Text(
+                'Connectez-vous pour continuer',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.grey,
+                ),
+              ),
+              const SizedBox(height: 40),
+
+              // Champ : Nom d'utilisateur / Adresse mail
+              const Text(
+                "Nom d'utilisateur / Adresse mail",
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey,
+                ),
+              ),
+              const SizedBox(height: 5),
+              TextField(
+                controller: _emailController,
+                style: const TextStyle(fontSize: 16, color: Colors.black),
+                decoration: const InputDecoration(
+                  hintText: 'Entrez votre email',
+                  hintStyle: TextStyle(color: Colors.grey),
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.black26),
+                  ),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: AppColors.primary, width: 2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // Champ : Mot de passe
+              const Text(
+                'Mot de passe',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey,
+                ),
+              ),
+              const SizedBox(height: 5),
+              TextField(
+                controller: _passwordController,
+                obscureText: true, // Masque le mot de passe
+                style: const TextStyle(
+                    fontSize: 16, color: Colors.black, letterSpacing: 2),
+                decoration: const InputDecoration(
+                  hintText: 'Entrez votre mot de passe',
+                  hintStyle: TextStyle(color: Colors.grey),
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.black26),
+                  ),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: AppColors.primary, width: 2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 40),
+
+              // Lien "Mot de passe oubliÃ© ?"
+              GestureDetector(
+                // pushNamed : empile l'Ã©cran pour que le bouton retour
+                // (context.pop) fonctionne.
+                onTap: () =>
+                    context.pushNamed(AppRoutes.forgotPassword.name),
+                child: const Text(
+                  'Mot de passe oubliÃ© ?',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // Bouton "Se connecter"
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  onPressed: _login,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary, // Violet
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: const Text(
+                    'Se connecter',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                   ),
                 ),
               ),
-            ),
+              const SizedBox(height: 25),
+
+              // Bouton "Connexion avec Facebook"
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: OutlinedButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content:
+                            Text('Connexion Facebook Ã  connecter plus tard.'),
+                      ),
+                    );
+                  },
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(
+                        color: AppColors.primary, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // IcÃ´ne Facebook (symbole "f" bleu)
+                      const Icon(Icons.facebook,
+                          color: AppColors.facebook, size: 24),
+                      const SizedBox(width: 10),
+                      const Flexible(
+                        child: Text(
+                          'Connexion avec Facebook',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 50),
+
+              // Bas de page : "Vous n'avez pas de compte ? CrÃ©ez un compte"
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Flexible(
+                    child: Text(
+                      "Vous n'avez pas de compte ? ",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => context.pushNamed(AppRoutes.signUp.name),
+                    child: const Text(
+                      'CrÃ©ez un compte',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+            ],
           ),
         ),
       ),

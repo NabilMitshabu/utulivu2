@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -6,49 +6,43 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 
-
-class SplashPage extends StatefulWidget {
-  const SplashPage({super.key});
+/// Ã‰cran de dÃ©marrage (splash) affichÃ© au lancement.
+///
+/// Fond violet uni, logo centrÃ© avec animation de fondu,
+/// puis redirection automatique vers la connexion aprÃ¨s 3 secondes.
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-
-class _SplashPageState extends State<SplashPage>
+class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  Timer? _timer;
+  static const _background = AppColors.primaryDark;
 
   late final AnimationController _controller;
-  late final Animation<double> _fade;
-  late final Animation<double> _scale;
+  late final Animation<double> _opacityAnimation;
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
 
+    // Animation d'apparition du logo (fondu)
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 650),
+      duration: const Duration(milliseconds: 1500),
     );
-
-    _fade = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.0, 1.0, curve: Curves.easeOut),
+    _opacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeIn),
     );
-
-    _scale = Tween<double>(begin: 0.92, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 1.0, curve: Curves.easeOutCubic),
-      ),
-    );
-
     _controller.forward();
 
+    // Navigation vers l'onboarding aprÃ¨s 3 secondes
     _timer = Timer(const Duration(seconds: 3), () {
       if (!mounted) return;
-      context.goNamed(AppRoutes.login.name);
+      context.goNamed(AppRoutes.onboarding.name);
     });
   }
 
@@ -62,37 +56,17 @@ class _SplashPageState extends State<SplashPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.accent,
-      body: SafeArea(
-        child: Center(
-          child: FadeTransition(
-            opacity: _fade,
-            child: ScaleTransition(
-              scale: _scale,
-              child: const _SplashContent(),
-            ),
+      backgroundColor: _background,
+      body: Center(
+        child: FadeTransition(
+          opacity: _opacityAnimation,
+          child: Image.asset(
+            'assets/images/logo.webp',
+            width: 250,
+            fit: BoxFit.contain,
           ),
         ),
       ),
-    );
-  }
-}
-
-
-class _SplashContent extends StatelessWidget {
-  const _SplashContent();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Image.asset(
-          'assets/images/lg.png',
-          width: 110,
-          height: 110,
-        ),
-      ],
     );
   }
 }

@@ -70,7 +70,7 @@ class _EventCountdownCardState extends State<EventCountdownCard> {
             children: [
               Container(
                 width: 40,
-                height: 40,
+                height: 30,
               ),
 
               const Expanded(

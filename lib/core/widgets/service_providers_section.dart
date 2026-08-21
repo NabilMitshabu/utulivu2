@@ -48,15 +48,18 @@ class ServiceProvidersSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Text(
-              "Prestataires recommandés",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textPrimary,
+            const Expanded(
+              child: Text(
+                "Prestataires recommandés",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ),
-            const Spacer(),
             GestureDetector(
               onTap: () {},
               child: const Text(
